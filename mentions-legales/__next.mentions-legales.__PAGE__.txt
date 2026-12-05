@@ -1,0 +1,51 @@
+1:"$Sreact.fragment"
+3:"/le-barbiyo/_next/static/chunks/1ua2kfq9s-me6.js"
+4:"/le-barbiyo/_next/static/chunks/1ggj1qnwjlfiq.js"
+5:"/le-barbiyo/_next/static/chunks/3fjj3p2yf-2lf.js"
+6:I[24179,["$3","$4","$5"],"Preloader"]
+7:I[20032,["$3","$4","$5"],"SmoothScroll"]
+8:I[46083,["$3","$4","$5"],"ScrollProgress"]
+9:I[27059,["$3","$4","$5"],"Cursor"]
+a:I[45678,["$3","$4","$5"],"Navbar"]
+b:"$Sreact.view_transition"
+c:I[39756,["$3","$4","$5"],"default"]
+d:I[37457,["$3","$4","$5"],"default"]
+e:I[13642,["$3","$4","$5"],"Footer"]
+f:I[76764,["$3","$4","$5"],"MobileCallBar"]
+16:I[22016,["$3","$4","$5"],""]
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4","$5"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4","$5"],"$1b"]
+1d:"$Sreact.suspense"
+:HL["/le-barbiyo/_next/static/chunks/1ov-le0eyqg9t.css","style"]
+2:["$","style",null,{"children":"[role=\"status\"][aria-label=\"Chargement\"]{display:none!important}"}]
+11:X
+14:X
+14:C
+15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"mx-auto max-w-3xl px-5 pb-24 pt-40 md:px-8","children":[["$","$L16",null,{"href":"/","className":"text-sm text-mute hover:text-lime","children":"← Retour à l'accueil"}],["$","h1",null,{"className":"mt-6 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-bold leading-none tracking-tight","children":"Mentions légales"}],["$","div",null,{"className":"mt-12 space-y-8 text-paper/75 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-paper","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Éditeur du site"}],["$","p",null,{"children":["Le Barbiy'O",["$","br",null,{}],"139 avenue Rouget de Lisle",", ","94400 Vitry-sur-Seine",["$","br",null,{}],"Téléphone : [À COMPLÉTER]",["$","br",null,{}],"Forme juridique et capital : [À COMPLÉTER] · SIRET : [À COMPLÉTER]",["$","br",null,{}],"Directeur de la publication : [À COMPLÉTER]"]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"Hébergement"}],["$","p",null,{"children":"[À COMPLÉTER : nom, adresse et téléphone de l'hébergeur]"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"Tarifs et avis"}],["$","p",null,{"children":"Les tarifs affichés sont ceux pratiqués au salon. La note et le nombre d'avis proviennent de la plateforme Planity, à la date indiquée sur le site."}]]}]]}]]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$11"}}]]
+12:[["children",{"s":"mentions-legales","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}]}]]}],"p":"$@13","v":"$14","s":"$11"},"c":"$Q15"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/le-barbiyo/_next/static/chunks/1ov-le0eyqg9t.css","precedence":"next"}],["$","script","script-0",{"src":"/le-barbiyo/_next/static/chunks/1ua2kfq9s-me6.js","async":true}],["$","script","script-1",{"src":"/le-barbiyo/_next/static/chunks/1ggj1qnwjlfiq.js","async":true}],["$","script","script-2",{"src":"/le-barbiyo/_next/static/chunks/3fjj3p2yf-2lf.js","async":true}]],["$","html",null,{"lang":"fr","className":"EgwAuW_variable LINzvG_variable","children":["$","body",null,{"children":[["$","noscript",null,{"children":"$2"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BarberShop\",\"name\":\"Le Barbiy'O\",\"url\":\"https://www.lebarbiyo.fr\",\"priceRange\":\"10 € – 20 €\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"139 avenue Rouget de Lisle\",\"postalCode\":\"94400\",\"addressLocality\":\"Vitry-sur-Seine\",\"addressCountry\":\"FR\"},\"openingHoursSpecification\":[{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\",\"Sunday\"],\"opens\":\"10:30\",\"closes\":\"19:00\"}]}"}}],["$","a",null,{"href":"#contenu","className":"sr-only z-[300] rounded-full bg-lime px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4","children":"Aller au contenu"}],["$","$L6",null,{}],["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$b",null,{"name":"page","children":["$","main",null,{"id":"contenu","children":["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}],["$","$Le",null,{}],["$","$Lf",null,{}]]}]}]]}],"p":"$@10","v":null,"s":"$11"},"c":"$Q12"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0c0b0f"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mentions légales | Le Barbiy'O"}],["$","meta","1",{"name":"description","content":"Barbier et coiffeur homme à Vitry-sur-Seine, 139 avenue Rouget de Lisle. Dégradés, barbe au rasoir, coupe enfant. Ouvert 7j/7, réservation en ligne."}],["$","link","2",{"rel":"canonical","href":"https://www.lebarbiyo.fr/mentions-legales/"}],["$","meta","3",{"property":"og:title","content":"Le Barbiy'O – Frais. Net. Barbier à Vitry-sur-Seine"}],["$","meta","4",{"property":"og:description","content":"Barbier et coiffeur homme à Vitry-sur-Seine, 139 avenue Rouget de Lisle. Dégradés, barbe au rasoir, coupe enfant. Ouvert 7j/7, réservation en ligne."}],["$","meta","5",{"property":"og:url","content":"https://www.lebarbiyo.fr/"}],["$","meta","6",{"property":"og:site_name","content":"Le Barbiy'O"}],["$","meta","7",{"property":"og:locale","content":"fr_FR"}],["$","meta","8",{"property":"og:image","content":"https://www.lebarbiyo.fr/og.png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Le Barbiy'O"}],"$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}],null]}],"$L28"]}],"p":"$@29","v":null,"s":"$11"}},"a":"$@2a","u":"$@2b","b":"hBfX1MM8razhQ2cmEVtqz"}
+2c:I[97367,["$3","$4","$5"],"OutletBoundary"]
+2e:I[27201,["$3","$4","$5"],"IconMark"]
+17:["$","$L2c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+1e:["$","meta","12",{"property":"og:type","content":"website"}]
+1f:["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}]
+20:["$","meta","14",{"name":"twitter:title","content":"Le Barbiy'O – Frais. Net. Barbier à Vitry-sur-Seine"}]
+21:["$","meta","15",{"name":"twitter:description","content":"Barbier et coiffeur homme à Vitry-sur-Seine, 139 avenue Rouget de Lisle. Dégradés, barbe au rasoir, coupe enfant. Ouvert 7j/7, réservation en ligne."}]
+22:["$","meta","16",{"name":"twitter:image","content":"https://www.lebarbiyo.fr/og.png"}]
+23:["$","meta","17",{"name":"twitter:image:alt","content":"Le Barbiy'O"}]
+24:["$","meta","18",{"name":"twitter:image:width","content":"1200"}]
+25:["$","meta","19",{"name":"twitter:image:height","content":"630"}]
+26:["$","link","20",{"rel":"icon","href":"/le-barbiyo/icon.svg?icon.0c6p-exk54h90.svg","sizes":"any","type":"image/svg+xml"}]
+27:["$","$L2e","21",{}]
+28:["$","meta",null,{"name":"next-size-adjust","content":""}]
+11:300
+2d:null
+2b:true
+11:C
+2a:0
+13:"$undefined"
+10:"$undefined"
+29:"$undefined"
+18:"$undefined"
