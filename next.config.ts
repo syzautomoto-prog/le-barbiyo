@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // à déposer tel quel sur n'importe quel hébergement (OVH mutualisé, Netlify...).
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: "/le-barbiyo",
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: {
