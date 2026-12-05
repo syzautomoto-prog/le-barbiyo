@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Barbiy'O – maquette mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&family=Kaushan+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a0c;--ink2:#151317;--paper:#f4efe6;--gold:#d6ad55;--pink:#ff0f80;--mute:#8d8791}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--paper);font-family:Inter,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.script{font-family:'Kaushan Script',cursive;color:var(--gold)}
+.mono{font-family:'Space Mono';font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-4%)}}
+.pole{background:repeating-linear-gradient(-45deg,var(--pink) 0 12px,var(--paper) 12px 24px,#1d4ed8 24px 36px,var(--paper) 36px 48px);background-size:68px 68px;animation:pole 1s linear infinite}
+@keyframes pole{to{background-position:0 68px}}
+.drip{display:block;width:100%;height:60px}
+.pre{position:fixed;inset:0;z-index:80;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.pre .logo{font-size:64px;clip-path:inset(0 100% 0 0);text-shadow:0 0 30px #d6ad5544;padding:0 10px}
+.pre .bs{font-family:Anton;letter-spacing:.5em;font-size:13px;color:var(--gold);opacity:0}
+.pre .drips{position:absolute;top:0;left:0;width:100%;height:120px}
+.pre .count{position:absolute;bottom:40px;font-family:Anton;font-size:20px;color:var(--mute)}
+header{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;transition:background .3s}
+header.solid{background:#0b0a0ccc;backdrop-filter:blur(10px)}
+header .script{font-size:26px}
+.burger{width:44px;height:44px;border-radius:50%;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{width:18px;height:2px;background:var(--ink)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:115%;object-fit:cover;object-position:4% 70%}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0c 0%,#0b0a0c55 30%,#0b0a0c22 50%,#0b0a0cf2 88%)}
+.hero .top{position:absolute;z-index:3;left:18px;right:18px;top:92px}
+.hero h1{font-family:Anton;font-weight:400;font-size:27vw;line-height:.84;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .pk{color:var(--pink)}
+.hero .bottom{position:absolute;z-index:3;left:18px;right:18px;bottom:28px}
+.hero .bottom .script{font-size:40px;display:block;margin-bottom:6px}
+.hero p{font-size:15px;line-height:1.5;max-width:30ch;color:#e9e3d9}
+.cta{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;text-align:center;padding:16px 10px;font-family:Anton;font-size:18px;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--paper)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.sticker{position:absolute;z-index:4;right:16px;top:40%;width:96px;height:96px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%}
+.sticker b{font-family:Anton;font-size:22px}
+.polev{position:absolute;z-index:4;left:18px;top:47%;width:14px;height:110px;border-radius:7px;border:2px solid var(--paper)}
+.mq{position:relative;z-index:6;overflow:hidden;transform:rotate(-3deg) scale(1.08)}
+.mq.p{background:var(--pink);color:var(--ink);margin-top:-18px}
+.mq.g{background:var(--gold);color:var(--ink);transform:rotate(2deg) scale(1.08);margin-top:-8px}
+.mq .t{display:flex;white-space:nowrap;font-family:Anton;font-size:30px;text-transform:uppercase;padding:8px 0}
+.mq .t span{padding-right:24px}
+.sec{position:relative;padding:90px 18px 70px}
+.h2{font-family:Anton;font-weight:400;font-size:19vw;line-height:.86;text-transform:uppercase}
+.h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.h2 .script{font-size:.55em;text-transform:none;display:inline-block;transform:rotate(-6deg);margin-left:6px}
+.reveal{position:relative;margin-top:28px;height:120vw;overflow:hidden;clip-path:inset(18% 12% 18% 12% round 24px)}
+.reveal img{width:100%;height:125%;object-fit:cover;object-position:50% 40%}
+.reveal .lbl{position:absolute;left:14px;bottom:14px;background:var(--ink);padding:8px 12px}
+.lead{font-size:19px;line-height:1.45;margin-top:28px}
+.lead .w{opacity:.15}
+.stack{margin-top:30px}
+.card{position:sticky;top:90px;height:62vh;min-height:420px;margin-bottom:24px;padding:24px 20px;background:var(--ink2);border:1.5px solid #2b282f;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transform-origin:top center}
+.card.pk{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.card.gd{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card .num{font-family:'Space Mono';font-size:12px;letter-spacing:.2em}
+.card h3{font-family:Anton;font-weight:400;font-size:44px;text-transform:uppercase;line-height:.95;margin-top:10px}
+.card .pr{font-family:Anton;font-size:44vw;line-height:.8;margin-top:auto}
+.card .pr small{font-size:.32em}
+.card ul{list-style:none;font-family:'Space Mono';font-size:13px;margin-top:12px}
+.card li{padding:5px 0;border-top:1px dashed currentColor}
+.card .tag{position:absolute;right:16px;top:18px;font-family:'Kaushan Script';font-size:24px;transform:rotate(10deg)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.extras div{border:1.5px solid #2b282f;border-radius:14px;padding:14px}
+.extras b{display:block;font-family:Anton;font-weight:400;font-size:26px;color:var(--gold)}
+.info .ph{height:70vw;overflow:hidden;border-radius:22px;margin-top:26px}
+.info .ph img{width:100%;height:130%;object-fit:cover}
+.rows{margin-top:24px}
+.rows div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff1c;font-size:15px}
+.rows b{color:var(--gold);font-weight:700}
+.big{font-family:Anton;font-size:22vw;line-height:.85;text-transform:uppercase;text-align:center;padding:60px 0 20px}
+.big span{color:var(--pink)}
+footer{text-align:center;padding:10px 0 40px;background:var(--gold);color:var(--ink)}
+footer .script{font-size:36px;color:var(--ink)}
+.rip{position:fixed;z-index:95;left:0;top:0;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--pink);pointer-events:none}
+</style></head>
+<body>
+<div class="grain"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <path id="dp" d="M0 0H400V18C392 18 390 22 390 40C390 58 380 60 378 40C376 22 366 18 350 18C330 18 326 26 326 70C326 92 312 92 312 70C312 30 300 18 282 18C262 18 258 24 258 34C258 46 248 46 248 34C248 22 238 18 220 18C200 18 196 30 196 96C196 118 180 118 180 96C180 36 170 18 150 18C130 18 126 24 126 48C126 62 114 62 114 48C114 26 104 18 86 18C66 18 62 28 62 58C62 74 48 74 48 58C48 28 40 18 20 18C8 18 4 22 4 30C4 38 0 38 0 30Z"/>
+</defs></svg>
+
+<div class="pre">
+  <svg class="drips" viewBox="0 0 400 120" preserveAspectRatio="none"><use href="#dp" fill="#ff0f80"/></svg>
+  <div class="logo script">Le Barbiy'O</div>
+  <div class="bs">BARBERSHOP · VITRY 94</div>
+  <div class="count">0</div>
+</div>
+
+<header><span class="script">Le Barbiy'O</span><a class="burger" href="#"><i></i><i></i></a></header>
+
+<section class="hero">
+  <div class="bg"><img src="img/gorille.jpg" alt="Devanture du salon Le Barbiy'O"></div>
+  <div class="top">
+    <div class="mono" style="color:var(--gold);margin-bottom:10px" id="kick">139 AV. ROUGET DE LISLE — VITRY</div>
+    <h1><span class="l">Barber</span><span class="l pk">shop.</span></h1>
+  </div>
+  <div class="sticker"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Space Mono" font-size="9.5" letter-spacing="2.4" fill="#0b0a0c"><textPath href="#cp">OUVERT 7J/7 ✦ FRESH CUTS ✦ </textPath></text></svg><b>94</b></div>
+  <div class="polev pole"></div>
+  <div class="bottom">
+    <span class="script">Fresh cuts only.</span>
+    <p>Dégradés au millimètre, barbe au rasoir, et une vraie ambiance de quartier.</p>
+    <div class="cta"><a class="btn p" href="#tarifs">Les tarifs</a><a class="btn" href="#infos">Y aller ↗</a></div>
+  </div>
+</section>
+
+<div class="mq p"><div class="t"><span>Dégradé ✦ Barbe au rasoir ✦ Contours ✦ Coupe enfant ✦</span><span>Dégradé ✦ Barbe au rasoir ✦ Contours ✦ Coupe enfant ✦</span></div></div>
+<div class="mq g"><div class="t"><span>Vitry 94 ● Ouvert 7j/7 ● Fresh cuts ● Vitry 94 ● Ouvert 7j/7 ●</span><span>Vitry 94 ● Ouvert 7j/7 ● Fresh cuts ● Vitry 94 ● Ouvert 7j/7 ●</span></div></div>
+
+<section class="sec" id="salon">
+  <div class="mono">01 — Le salon</div>
+  <h2 class="h2 split" style="margin-top:12px">Noir, <span class="script">or</span><br><span class="o">& style</span></h2>
+  <div class="reveal"><img src="img/salon.jpg" alt="Intérieur du salon"><span class="lbl mono" style="color:var(--gold)">Miroirs baroques · fauteuils pros</span></div>
+  <p class="lead words">Ici pas de coupe à la chaîne. On écoute ce que tu veux, on regarde ton implantation, et on travaille au millimètre. Tu ressors frais.</p>
+</section>
+
+<section class="sec" id="tarifs" style="padding-top:30px">
+  <div class="mono">02 — La carte</div>
+  <h2 class="h2 split" style="margin-top:12px">Les <span class="o">tarifs</span></h2>
+  <div class="stack">
+    <div class="card"><div class="num">01 / COUPE</div><h3>Coupe<br>homme</h3><ul><li>Dégradé, ciseaux ou tondeuse</li><li>Contours nets</li></ul><div class="pr" data-v="15">0<small>€</small></div></div>
+    <div class="card pk"><span class="tag">Best-seller</span><div class="num">02 / COMBO</div><h3>Coupe<br>+ barbe</h3><ul><li>Barbe taillée au rasoir</li><li>Serviette chaude</li></ul><div class="pr" data-v="20">0<small>€</small></div></div>
+    <div class="card gd"><div class="num">03 / BARBE</div><h3>Barbe</h3><ul><li>Tracé au rasoir</li><li>Soin après-rasage</li></ul><div class="pr" data-v="10">0<small>€</small></div></div>
+  </div>
+  <div class="extras"><div><b>12€</b><span class="mono">Coupe enfant</span></div><div><b>dès 10€</b><span class="mono">Défrisage</span></div><div><b>dès 5€</b><span class="mono">Soin visage</span></div><div><b>dès 10€</b><span class="mono">Soin barbe</span></div></div>
+</section>
+
+<section class="sec info" id="infos" style="padding-top:40px">
+  <div class="mono">03 — Passe nous voir</div>
+  <h2 class="h2 split" style="margin-top:12px">Vitry <span class="o">94</span></h2>
+  <div class="ph"><img src="img/facade.jpg" alt="Devanture"></div>
+  <div class="rows"><div><span>Adresse</span><b>139 av. Rouget de Lisle</b></div><div><span>Horaires</span><b>7j/7 · 10h – 19h</b></div><div><span>Instagram</span><b>@le.barbiyo</b></div></div>
+  <div class="cta" style="margin-top:22px"><a class="btn p" href="#">Itinéraire ↗</a><a class="btn" href="#">Instagram</a></div>
+  <div class="big split">Passe<br>au <span>salon.</span></div>
+</section>
+<svg viewBox="0 0 400 120" preserveAspectRatio="none" class="drip" id="footdrip"><g transform="translate(0 120) scale(1 -1)"><use href="#dp" fill="#d6ad55"/></g></svg>
+<footer><div class="script">Le Barbiy'O</div><div class="mono" style="color:var(--ink)">Barbershop · Vitry-sur-Seine</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.1,syncTouch:true});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.stop();
+
+document.querySelectorAll('h1 .l,.split').forEach(el=>{
+  const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch==='\n')return;const s=document.createElement('span');s.className='c';s.style.display='inline-block';s.textContent=ch===' '?' ':ch;f.appendChild(s)});c.replaceWith(f)}
+    else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('script'))walk(c);
+  });walk(el)});
+document.querySelectorAll('.words').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w} </span>`).join('')});
+
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
+function scramble(el){const txt=el.dataset.t||(el.dataset.t=el.textContent);let f=0;clearInterval(el._i);el._i=setInterval(()=>{el.textContent=[...txt].map((c,i)=>i<f/2?c:(c===' '?' ':CH[Math.random()*CH.length|0])).join('');if(++f>txt.length*2){clearInterval(el._i);el.textContent=txt}},25)}
+
+// intro : coulures roses + logo doré qui s'écrit
+const cnt=document.querySelector('.pre .count'),o={v:0};
+gsap.timeline()
+ .from('.pre .drips',{scaleY:0,transformOrigin:'top',duration:1.4,ease:'power2.in'},0)
+ .to(o,{v:100,duration:1.6,ease:'power2.inOut',onUpdate(){cnt.textContent=Math.round(o.v)}},0)
+ .to('.pre .logo',{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut'},.2)
+ .to('.pre .bs',{opacity:1,letterSpacing:'.25em',duration:.8},'-=.4')
+ .to('.pre .drips',{scaleY:9,transformOrigin:'top',duration:.7,ease:'power3.in'},'+=.15')
+ .to('.pre',{yPercent:-100,duration:.7,ease:'expo.inOut'},'-=.2')
+ .from('.hero .bg img',{scale:1.35,duration:1.8,ease:'expo.out'},'-=.5')
+ .from('.hero h1 .c',{yPercent:115,rotate:10,duration:.8,stagger:.045,ease:'back.out(2.2)'},'<.15')
+ .add(()=>scramble(document.getElementById('kick')),'<')
+ .from('.hero .bottom > *',{y:40,opacity:0,duration:.7,stagger:.1,ease:'expo.out'},'<.3')
+ .from('.sticker',{scale:0,rotate:-180,duration:.8,ease:'back.out(2.5)'},'<.2')
+ .from('.polev',{scaleY:0,transformOrigin:'top',duration:.6,ease:'expo.out'},'<')
+ .from('header',{y:-80,duration:.6,ease:'expo.out'},'<')
+ .add(()=>lenis.start());
+
+gsap.to('.sticker svg',{rotate:360,duration:10,repeat:-1,ease:'none'});
+ScrollTrigger.create({start:80,end:'max',onToggle:s=>document.querySelector('header').classList.toggle('solid',s.isActive)});
+
+gsap.to('.hero .bg img',{yPercent:-10,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero h1',{yPercent:-40,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.sticker',{y:-160,rotate:90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+document.querySelectorAll('.mq .t').forEach((t,i)=>{
+  const tw=i?gsap.fromTo(t,{xPercent:-50},{xPercent:0,duration:14,ease:'none',repeat:-1}):gsap.to(t,{xPercent:-50,duration:14,ease:'none',repeat:-1});
+  lenis.on('scroll',e=>{tw.timeScale(1+Math.min(Math.abs(e.velocity)/4,7));gsap.to(tw,{timeScale:1,duration:1.2,delay:.15,overwrite:true})});
+});
+
+document.querySelectorAll('.split').forEach(el=>gsap.from(el.querySelectorAll('.c,.script'),{yPercent:110,rotate:8,opacity:0,stagger:.035,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:el,start:'top 85%'}}));
+
+gsap.to('.reveal',{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.reveal',start:'top 90%',end:'center 55%',scrub:true}});
+gsap.to('.reveal img',{yPercent:-15,ease:'none',scrollTrigger:{trigger:'.reveal',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.to('.lead .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.lead',start:'top 85%',end:'bottom 55%',scrub:true}});
+
+const cards=gsap.utils.toArray('.card');
+cards.forEach((c,i)=>{
+  if(i<cards.length-1) gsap.to(c,{scale:.9,filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 90px',scrub:true}});
+  const p=c.querySelector('.pr'),v={x:0};
+  gsap.to(v,{x:+p.dataset.v,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 70%'},onUpdate(){p.firstChild.textContent=Math.round(v.x)}});
+});
+gsap.from('.card .tag',{scale:3,opacity:0,rotate:-30,duration:.5,ease:'back.out(3)',scrollTrigger:{trigger:'.card.pk',start:'top 60%'}});
+gsap.from('.extras div',{y:40,opacity:0,stagger:.08,duration:.6,ease:'expo.out',scrollTrigger:{trigger:'.extras',start:'top 90%'}});
+
+gsap.to('.info .ph img',{yPercent:-20,ease:'none',scrollTrigger:{trigger:'.info .ph',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.rows div',{x:-40,opacity:0,stagger:.1,duration:.6,ease:'expo.out',scrollTrigger:{trigger:'.rows',start:'top 85%'}});
+gsap.from('#footdrip',{scaleY:0,transformOrigin:'bottom',ease:'none',scrollTrigger:{trigger:'#footdrip',start:'top bottom',end:'bottom 80%',scrub:true}});
+
+addEventListener('pointerdown',e=>{const r=document.createElement('div');r.className='rip';document.body.appendChild(r);gsap.set(r,{x:e.clientX,y:e.clientY});gsap.to(r,{scale:5,opacity:0,duration:.6,ease:'expo.out',onComplete:()=>r.remove()})});
+document.querySelectorAll('.btn,.burger').forEach(b=>{b.addEventListener('pointerdown',()=>gsap.to(b,{scale:.93,duration:.1}));b.addEventListener('pointerup',()=>gsap.to(b,{scale:1,duration:.5,ease:'elastic.out(1,.4)'}));b.addEventListener('pointerleave',()=>gsap.to(b,{scale:1,duration:.3}))});
+</script>
+</body></html>

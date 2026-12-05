@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ---------- Système de design ---------- */
+@theme {
+  /* Noms de jetons partagés avec le modèle : lime = jaune néon, electric = rose, sky = cyan */
+  --color-ink: #0c0b0f;
+  --color-ink-2: #17151c;
+  --color-paper: #f7f3ea;
+  --color-electric: #ff3d7f;
+  --color-sky: #2de2e6;
+  --color-lime: #ffd23f;
+  --color-signal: #ff5a36;
+  --color-mute: #9b96a6;
+  --font-display: var(--font-anton), ui-sans-serif, system-ui;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Lenis (smooth scroll) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Curseur personnalisé : on masque le curseur natif uniquement à la souris */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Bruit de texture discret */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* Enseigne de barbier : les rayures montent en continu (transform uniquement) */
+@keyframes pole {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+.pole-stripes {
+  animation: pole 3s linear infinite;
+}
+/* Néon qui grésille */
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.35; }
+}
+.neon-flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* Dégradé fluide du hero */
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(8%, -6%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-6%, 8%, 0) scale(0.92);
+  }
+}
+.blob {
+  animation: blob 18s var(--ease-out-expo) infinite;
+  will-change: transform;
+}
+
+/* Transitions de page (React <ViewTransition>) */
+::view-transition-old(page) {
+  animation: 320ms var(--ease-out-expo) both page-out;
+}
+::view-transition-new(page) {
+  animation: 520ms var(--ease-out-expo) both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Accessibilité : mouvements réduits */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  ::view-transition-old(page),
+  ::view-transition-new(page) {
+    animation: none;
+  }
+}
+
+/* Anton n'existe qu'en un seul poids : on évite le faux gras et on passe en capitales */
+.font-display {
+  font-weight: 400 !important;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}

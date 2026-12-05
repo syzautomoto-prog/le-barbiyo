@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Barbiy'O – une visite</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Kaushan+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a0c;--paper:#f4efe6;--gold:#d6ad55;--pink:#ff0f80;--mute:#8d8791}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--paper);font-family:Inter,sans-serif;overflow-x:clip}
+.script{font-family:'Kaushan Script',cursive;color:var(--gold)}
+.mono{font-family:'Space Mono';font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.anton{font-family:Anton;text-transform:uppercase;line-height:.86;font-weight:400}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-4%)}}
+#gl{position:fixed;inset:0;z-index:7;pointer-events:none;width:100%;height:100%}
+
+.chap{position:fixed;z-index:60;top:0;left:0;right:0;padding:12px 14px 34px;display:flex;gap:4px;background:linear-gradient(#0b0a0cee,#0b0a0c00)}
+.chap i{flex:1;height:3px;border-radius:2px;background:#ffffff2a;overflow:hidden}
+.chap i b{display:block;height:100%;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:left}
+.chapname{position:fixed;z-index:61;top:22px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+.chapname .script{font-size:20px}
+.chapname .mono{color:var(--paper)}
+
+.scene{position:relative;height:100svh;overflow:hidden}
+.cap{position:absolute;z-index:5;left:18px;right:18px}
+.cap .mono{color:var(--pink);margin-bottom:10px}
+.line{display:block;overflow:hidden}
+.line > span{display:inline-block}
+
+#s0{display:flex;align-items:center;justify-content:flex-end;flex-direction:column;text-align:center;gap:10px;padding-bottom:110px;background:radial-gradient(circle at 50% 38%,#2a0f1e,var(--ink) 62%)}
+#s0 .time{font-family:Anton;font-size:20vw;line-height:.9}
+#s0 .time span{color:var(--pink)}
+#s0 .hint{position:absolute;bottom:30px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#s0 .hint i{width:2px;height:40px;background:linear-gradient(var(--pink),transparent);animation:hint 1.4s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+#s1 .ph{position:absolute;inset:0}
+#s1 .ph img{width:100%;height:100%;object-fit:cover;object-position:4% 70%;transform-origin:52% 58%}
+#s1 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0cdd 0%,#0b0a0c22 35%,#0b0a0c00 55%,#0b0a0cee 92%)}
+#s1 .cap{bottom:40px}
+#s1 h2{font-size:15vw}
+#s1 .drips{position:absolute;z-index:4;top:0;left:0;width:100%;height:130px;transform-origin:top}
+.black{position:absolute;inset:0;z-index:6;background:var(--ink);opacity:0;pointer-events:none}
+
+#s2 .ph{position:absolute;inset:0}
+#s2 .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+#s2 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0c00 40%,#0b0a0cf0 85%)}
+.door{position:absolute;z-index:4;top:0;bottom:0;width:50%;background:#111;border:2px solid #222;display:flex;align-items:center}
+.door.l{left:0;justify-content:flex-end;padding-right:14px}.door.r{right:0;padding-left:14px}
+.door i{width:6px;height:70px;border-radius:3px;background:var(--gold)}
+.door .panel{position:absolute;inset:30px 22px;border:2px solid #2a2a2a}
+#s2 .cap{bottom:40px}
+#s2 h2{font-size:13vw}
+
+#s3{background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:80px 18px 30px}
+#s3 h2{font-size:15vw}
+#s3 p{margin:10px 0 16px;color:#d9d2c6;line-height:1.5}
+.opt{position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border:2px solid #2d2a31;border-radius:18px;margin-bottom:10px;cursor:pointer;background:#0b0a0ccc;transition:background .25s,border-color .25s,color .25s}
+.opt .anton{font-size:28px}
+.opt .pr{font-family:Anton;font-size:40px;color:var(--gold);transition:color .25s}
+.opt.on{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.opt.on .pr{color:var(--ink)}
+.opt .best{font-family:'Kaushan Script';font-size:16px;color:var(--pink);display:block;text-transform:none}
+.opt.on .best{color:var(--ink)}
+.extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.extras span{font-family:'Space Mono';font-size:11px;border:1px solid #3a363e;border-radius:20px;padding:6px 10px;color:#cfc8bc}
+
+#s4 canvas{position:absolute;inset:0;width:100%;height:100%}
+#s4 .under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle at 50% 45%,#2a1220,var(--ink) 70%)}
+#s4 .under .anton{font-size:30vw;color:var(--pink)}
+#s4 .pct{position:absolute;z-index:5;left:18px;bottom:30px;right:18px;display:flex;justify-content:space-between;align-items:end}
+#s4 .pct b{font-family:Anton;font-size:64px;line-height:.8}
+#s4 .top{position:absolute;z-index:5;top:70px;left:18px;right:18px}
+#s4 .top h2{font-size:12vw}
+
+#s5{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1d1a14,var(--ink) 70%)}
+.mirror{position:relative;width:78vw;height:118vw;max-height:72svh;border-radius:50% 50% 14px 14px / 28% 28% 14px 14px;padding:12px;background:conic-gradient(from 200deg,#8a6a2a,#f5d88a,#b8893a,#fff1c2,#9c7630,#e9c372,#8a6a2a)}
+.mirror .glass{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:linear-gradient(160deg,#2b2a2e,#0f0e10)}
+.mirror .glass img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(.3) brightness(.8)}
+.mirror .shine{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-60%)}
+.mirror .crown{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:40px;color:var(--gold)}
+.mirror .word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.mirror .word .anton{font-size:26vw;color:var(--paper);text-shadow:0 6px 30px #000}
+.mirror .word .script{font-size:34px}
+.stamp{position:absolute;z-index:6;right:8vw;bottom:14svh;width:110px;height:110px;border-radius:50%;background:var(--pink);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Anton;font-size:20px;line-height:1.05;transform:rotate(-14deg)}
+
+#s6{height:auto;min-height:100svh;padding:90px 18px 0}
+#s6 h2{font-size:17vw}
+#s6 .ph{height:64vw;border-radius:20px;overflow:hidden;margin:24px 0}
+#s6 .ph img{width:100%;height:130%;object-fit:cover}
+.rows div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ffffff1c;font-size:15px}
+.rows b{color:var(--gold)}
+.cta{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;text-align:center;padding:16px 10px;font-family:Anton;font-size:18px;text-transform:uppercase;border:2px solid var(--paper);color:var(--paper);text-decoration:none}
+.btn.p{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.fin{text-align:center;padding:60px 0 30px}
+.fin .anton{font-size:20vw}.fin .anton span{color:var(--pink)}
+footer{background:var(--gold);color:var(--ink);text-align:center;padding:6px 0 36px;margin:0 -18px}
+footer .script{color:var(--ink);font-size:34px}
+.splat{position:fixed;z-index:95;left:0;top:0;pointer-events:none}
+</style></head>
+<body>
+<div class="grain"></div>
+<canvas id="gl"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<path id="dp" d="M0 0H400V18C392 18 390 22 390 40C390 58 380 60 378 40C376 22 366 18 350 18C330 18 326 26 326 70C326 92 312 92 312 70C312 30 300 18 282 18C262 18 258 24 258 34C258 46 248 46 248 34C248 22 238 18 220 18C200 18 196 30 196 96C196 118 180 118 180 96C180 36 170 18 150 18C130 18 126 24 126 48C126 62 114 62 114 48C114 26 104 18 86 18C66 18 62 28 62 58C62 74 48 74 48 58C48 28 40 18 20 18C8 18 4 22 4 30C4 38 0 38 0 30Z"/>
+</defs></svg>
+
+<div class="chap"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="chapname"><span class="script">Le Barbiy'O</span><span class="mono" id="cn">Prologue</span></div>
+
+<section class="scene" id="s0" data-name="Prologue">
+  <div class="mono">Vitry-sur-Seine · un mardi</div>
+  <div class="time"><span id="clk">09:58</span></div>
+  <div class="script" style="font-size:30px">Ça fait trois semaines.</div>
+  <p class="mono" style="color:var(--paper)">Il est temps de passer chez le barbier.</p>
+  <div class="hint"><span class="mono">Scrolle · touche l'enseigne</span><i></i></div>
+</section>
+
+<section class="scene" id="s1" data-name="1 · La rue">
+  <div class="ph"><img src="img/gorille.jpg" alt="Devanture du Barbiy'O avec le gorille graffiti"></div>
+  <svg class="drips" viewBox="0 0 400 120" preserveAspectRatio="none"><use href="#dp" fill="#ff0f80"/></svg>
+  <div class="cap"><div class="mono">Chapitre 1 — La rue</div>
+    <h2 class="anton"><span class="line"><span>Avenue</span></span><span class="line"><span>Rouget</span></span><span class="line"><span>de Lisle.</span></span></h2>
+    <p style="margin-top:10px;line-height:1.5">Un gorille qui dégouline de peinture garde l'entrée. Une enseigne dorée. Tu pousses la porte.</p></div>
+  <div class="black"></div>
+</section>
+
+<section class="scene" id="s2" data-name="2 · L'entrée">
+  <div class="ph"><img src="img/salon.jpg" alt="Intérieur du salon"></div>
+  <div class="door l"><div class="panel"></div><i></i></div><div class="door r"><div class="panel"></div><i></i></div>
+  <div class="cap"><div class="mono">Chapitre 2 — L'entrée</div>
+    <h2 class="anton"><span class="line"><span>Noir, or</span></span><span class="line"><span style="color:var(--pink)">et bonne zik.</span></span></h2>
+    <p style="margin-top:10px;line-height:1.5">Miroirs baroques, fauteuils en cuir, l'odeur de l'after-shave. Sabri, Zak et Obyd te font signe.</p></div>
+</section>
+
+<section class="scene" id="s3" data-name="3 · Le fauteuil">
+  <div class="mono" style="color:var(--pink)">Chapitre 3 — Le fauteuil</div>
+  <h2 class="anton" style="margin-top:10px">Assieds-toi.<br><span style="color:var(--gold)">On fait quoi ?</span></h2>
+  <p>Choisis, on s'occupe du reste.</p>
+  <div class="opt" data-c="coupe"><div><span class="anton">Coupe</span></div><span class="pr">15€</span></div>
+  <div class="opt on" data-c="combo"><div><span class="best">Le plus demandé</span><span class="anton">Coupe + barbe</span></div><span class="pr">20€</span></div>
+  <div class="opt" data-c="barbe"><div><span class="anton">Barbe</span></div><span class="pr">10€</span></div>
+  <div class="extras"><span>Coupe enfant 12€</span><span>Défrisage dès 10€</span><span>Soin visage dès 5€</span><span>Soin barbe dès 10€</span></div>
+</section>
+
+<section class="scene" id="s4" data-name="4 · La coupe">
+  <div class="under"><div class="mono">Dégradé terminé</div><div class="anton">Clean.</div></div>
+  <canvas id="hair"></canvas>
+  <div class="top"><div class="mono" style="color:var(--pink)">Chapitre 4 — La coupe</div><h2 class="anton" id="cutTitle">Le combo,<br>c'est parti.</h2></div>
+  <div class="pct"><span class="mono" style="color:var(--paper)">Tondeuse · sabot 0,5<br>→ ciseaux → rasoir</span><b id="pc">0%</b></div>
+</section>
+
+<section class="scene" id="s5" data-name="5 · Le miroir">
+  <div class="mirror"><span class="crown">♛</span><div class="glass"><img src="img/PDDvMlScofU.jpg" alt=""><div class="word"><span class="script">Regarde-toi.</span><span class="anton">Frais.</span></div><div class="shine"></div></div></div>
+  <div class="stamp">VALIDÉ<br>PAR<br>LE 94</div>
+</section>
+
+<section class="scene" id="s6" data-name="6 · Tu ressors">
+  <div class="mono" style="color:var(--pink)">Chapitre 6 — Tu ressors</div>
+  <h2 class="anton" style="margin-top:10px">À la<br><span style="color:var(--gold)">prochaine.</span></h2>
+  <div class="ph"><img src="img/facade.jpg" alt="Devanture"></div>
+  <div class="rows"><div><span>Adresse</span><b>139 av. Rouget de Lisle</b></div><div><span>Horaires</span><b>7j/7 · 10h – 19h</b></div><div><span>Instagram</span><b>@le.barbiyo</b></div></div>
+  <div class="cta"><a class="btn p" href="#">Itinéraire ↗</a><a class="btn" href="#">Instagram</a></div>
+  <div class="fin"><div class="anton">Dans trois<br><span>semaines.</span></div></div>
+  <footer><div class="script">Le Barbiy'O</div><div class="mono" style="color:var(--ink)">Barbershop · Vitry-sur-Seine</div></footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.1,syncTouch:true});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+
+/* ================= 3D ================= */
+const glc=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas:glc,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,10);
+scene.add(new THREE.HemisphereLight(0xffffff,0x221018,.9));
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(3,4,5);scene.add(key);
+const pinkL=new THREE.PointLight(0xff0f80,2.2,20);pinkL.position.set(-3,-1,3);scene.add(pinkL);
+const goldL=new THREE.PointLight(0xffd27a,1.6,20);goldL.position.set(3,2,2);scene.add(goldL);
+
+const gold=new THREE.MeshStandardMaterial({color:0xd6ad55,metalness:.9,roughness:.25});
+const chrome=new THREE.MeshStandardMaterial({color:0xe8e8ee,metalness:1,roughness:.15});
+
+// enseigne de barbier : texture à rayures qui défile
+const tc=document.createElement('canvas');tc.width=256;tc.height=256;const tx=tc.getContext('2d');
+const cols=['#ff0f80','#f4efe6','#1d4ed8','#f4efe6'];
+for(let k=-12;k<20;k++){tx.fillStyle=cols[((k%4)+4)%4];tx.beginPath();tx.moveTo(k*32,0);tx.lineTo(k*32+32,0);tx.lineTo(k*32+32-256,256);tx.lineTo(k*32-256,256);tx.closePath();tx.fill()}
+const stripe=new THREE.CanvasTexture(tc);stripe.wrapS=stripe.wrapT=THREE.RepeatWrapping;stripe.repeat.set(2,3);stripe.encoding=THREE.sRGBEncoding;
+const pole=new THREE.Group();
+const tube=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,3.6,48,1,true),new THREE.MeshStandardMaterial({map:stripe,roughness:.35,metalness:.1}));
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,3.6,48,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:0,metalness:0,clearcoat:1}));
+const capT=new THREE.Mesh(new THREE.CylinderGeometry(.82,.78,.35,48),gold);capT.position.y=1.97;
+const capB=capT.clone();capB.position.y=-1.97;
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.42,32,32),gold);ball.position.y=2.5;
+const tip=new THREE.Mesh(new THREE.ConeGeometry(.3,.4,32),gold);tip.position.y=-2.35;tip.rotation.x=Math.PI;
+pole.add(tube,glass,capT,capB,ball,tip);scene.add(pole);
+const own=g=>g.traverse(m=>{if(m.material&&m!==glass)m.material=m.material.clone()});own(pole);
+
+// ciseaux 3D
+function blade(side){const g=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,16,40),gold);ring.position.set(0,-1.15,0);ring.scale.set(1,1.25,1);
+  const shape=new THREE.Shape();shape.moveTo(-.09,0);shape.lineTo(.09,0);shape.lineTo(.02*side,2.4);shape.lineTo(-.05*side,2.3);shape.closePath();
+  const b=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2}),chrome);b.position.z=side*.05;
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.8,12),gold);arm.position.y=-.5;
+  g.add(ring,b,arm);return g}
+const scissors=new THREE.Group();const bA=blade(1),bB=blade(-1);scissors.add(bA,bB);
+const screw=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.3,20),gold);screw.rotation.x=Math.PI/2;scissors.add(screw);
+scissors.scale.setScalar(.85);scene.add(scissors);own(scissors);
+
+// pièces dorées qui flottent
+const coins=[];for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.05,32),gold.clone());c.position.set((Math.random()-.5)*5,(Math.random()-.5)*8,(Math.random()-.5)*3);c.rotation.set(Math.random()*3,Math.random()*3,0);c.userData.s=.5+Math.random();scene.add(c);coins.push(c)}
+
+// état piloté par le scroll
+const S={pX:0,pY:1.15,pS:.6,pO:1,sX:4,sY:0,sS:1,sO:0,open:0,cO:0,spin:0};
+function setOpacity(o,v){o.traverse(m=>{if(m.material){m.material.transparent=true;m.material.opacity=m===glass?v*.18:v}});o.visible=v>.01}
+let pW=0,pH=0;function rs(){const w=innerWidth,h=innerHeight;if(w===pW&&h===pH)return;pW=w;pH=h;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+// interaction : on fait tourner l'enseigne au doigt
+let drag=0,vel=0,lastX=null;
+addEventListener('pointermove',e=>{if(lastX!==null){vel=(e.clientX-lastX)*.01}lastX=e.clientX});
+addEventListener('pointerup',()=>lastX=null);addEventListener('pointerdown',e=>lastX=e.clientX);
+let tilt={x:0,y:0};addEventListener('pointermove',e=>{tilt.x=(e.clientX/innerWidth-.5);tilt.y=(e.clientY/innerHeight-.5)});
+const clock=new THREE.Clock();
+gsap.ticker.add(()=>{
+  rs();const t=clock.getElapsedTime();
+  stripe.offset.y=(stripe.offset.y-.006-Math.abs(vel)*.02)%1;
+  drag+=vel;vel*=.94;
+  pole.position.set(S.pX,S.pY+Math.sin(t*1.2)*.12,0);pole.scale.setScalar(S.pS);
+  pole.rotation.set(.12+tilt.y*.3,drag+t*.25+S.spin,-.15+tilt.x*.3);setOpacity(pole,S.pO);
+  scissors.position.set(S.sX,S.sY+Math.sin(t*1.5)*.15,0);scissors.scale.setScalar(.85*S.sS);
+  const a=(.08+S.open*.45)*(0.75+Math.abs(Math.sin(t*3))*.25*(S.open>.5?1:0));
+  bA.rotation.z=a;bB.rotation.z=-a;scissors.rotation.set(tilt.y*.4,t*.4+tilt.x,-.5+Math.sin(t)*.1);setOpacity(scissors,S.sO);
+  coins.forEach((c,i)=>{c.rotation.x+=.02*c.userData.s;c.rotation.y+=.03*c.userData.s;c.position.y+=.006*c.userData.s;if(c.position.y>4.5)c.position.y=-4.5;c.material.transparent=true;c.material.opacity=S.cO});
+  coins.forEach(c=>c.visible=S.cO>.01);
+  renderer.render(scene,cam);
+});
+// chorégraphie 3D : états clés posés sur des positions de scroll, interpolés à chaque image
+const K=[]; // {y, state}
+// position de scroll où le haut de l'élément atteint X% de l'écran (les espaces des sections épinglées sont déjà dans la mise en page)
+function anchor(sel,start){const el=document.querySelector(sel);const top=el.getBoundingClientRect().top+lenis.scroll;const [,pos]=start.split(' ');const pct=pos==='top'?0:pos==='bottom'?100:parseFloat(pos);return top-innerHeight*pct/100}
+function buildKeys(){
+  const vh=innerHeight;K.length=0;
+  const base={pX:0,pY:1.15,pS:.6,pO:1,sX:3,sY:1.9,sS:1,sO:0,open:.1,cO:0,spin:0};
+  const k=(y,o)=>K.push({y,s:Object.assign({},K.length?K[K.length-1].s:base,o)});
+  k(0,base);
+  k(anchor('#s1','top bottom'),{});
+  k(anchor('#s1','top top'),{pO:0,pY:4,pS:.4,spin:3});
+  k(anchor('#s3','top bottom'),{sX:3});
+  k(anchor('#s3','top 30%'),{sO:1,sX:1.3,sY:1.9,open:.4,cO:.9});
+  k(anchor('#s4','top top'),{sX:0,sY:2.6,sS:1.3,open:1,cO:0});
+  k(anchor('#s5','top bottom'),{sY:-3});
+  k(anchor('#s5','top top'),{sO:0});
+  k(anchor('#s6','top bottom'),{pX:1.4,pY:2.2,pS:.4,spin:6});
+  k(anchor('#s6','top 40%'),{pO:1});
+  k(anchor('#s6 .rows','top 80%'),{});
+  k(anchor('#s6 .rows','top 50%'),{pO:0});
+}
+function applyKeys(y){
+  if(!K.length)return;let i=0;while(i<K.length-1&&K[i+1].y<=y)i++;
+  const A=K[i],B=K[Math.min(i+1,K.length-1)];const t=B.y>A.y?Math.min(Math.max((y-A.y)/(B.y-A.y),0),1):1;
+  for(const key in A.s)if(key!=='spin'||true)S[key]=A.s[key]+(B.s[key]-A.s[key])*t;
+}
+gsap.ticker.add(()=>{applyKeys(lenis.scroll);if(window.cutST&&cutST.isActive)S.sY=2.6-cutST.progress*5.6},false,true);
+ScrollTrigger.addEventListener('refresh',buildKeys);
+
+/* ================= histoire ================= */
+const bars=document.querySelectorAll('.chap b'),cn=document.getElementById('cn');
+const ids=['#s1','#s2','#s3','#s4','#s5','#s6'];let chapR=[],curName='';
+ScrollTrigger.addEventListener('refresh',()=>{chapR=ids.map(id=>{const el=document.querySelector(id);const sp=el.parentElement.classList.contains('pin-spacer')?el.parentElement:el;const a=anchor(id,'top 60%');return {a,b:a+sp.offsetHeight,name:el.dataset.name}})});
+gsap.ticker.add(()=>{const y=lenis.scroll;let name='Prologue';
+  chapR.forEach((r,i)=>{const p=Math.min(Math.max((y-r.a)/(r.b-r.a),0),1);bars[i].style.transform='scaleX('+p+')';if(y>=r.a)name=r.name});
+  if(name!==curName){curName=name;cn.textContent=name;gsap.fromTo(cn,{y:10,opacity:0},{y:0,opacity:1,duration:.4})}});
+
+gsap.from('#s0 > *:not(.hint)',{y:30,opacity:0,stagger:.15,duration:.9,ease:'expo.out',delay:.2});
+
+const clk=document.getElementById('clk');let m=58;setInterval(()=>{m=m===59?0:m+1;clk.textContent=(m<58?'10:':'09:')+String(m).padStart(2,'0')},1800);
+
+gsap.timeline({scrollTrigger:{trigger:'#s1',start:'top top',end:'+=160%',scrub:true,pin:true}})
+ .from('#s1 .drips',{scaleY:0,duration:1})
+ .from('#s1 .line > span',{yPercent:110,stagger:.15,duration:.6},0)
+ .from('#s1 p',{opacity:0,y:20,duration:.5},.4)
+ .to('#s1 .ph img',{scale:3.2,duration:2.2,ease:'power2.in'},1)
+ .to('#s1 .cap',{opacity:0,y:-40,duration:.6},1.1)
+ .to('#s1 .drips',{scaleY:6,duration:1.6,ease:'power2.in'},1.4)
+ .to('#s1 .black',{opacity:1,duration:.5},2.7);
+
+gsap.timeline({scrollTrigger:{trigger:'#s2',start:'top top',end:'+=150%',scrub:true,pin:true}})
+ .to('.door.l',{xPercent:-102,duration:1,ease:'power2.inOut'})
+ .to('.door.r',{xPercent:102,duration:1,ease:'power2.inOut'},0)
+ .from('#s2 .ph img',{scale:1.3,duration:1.4},0)
+ .from('#s2 .line > span',{yPercent:110,stagger:.15,duration:.5},.8)
+ .from('#s2 p',{opacity:0,y:20,duration:.5},1.1)
+ .to('#s2 .ph img',{scale:1.1,duration:.8},1.4);
+
+const titles={coupe:'La coupe,<br>c\'est parti.',combo:'Le combo,<br>c\'est parti.',barbe:'La barbe,<br>c\'est parti.'};
+document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');
+  gsap.fromTo(o,{scale:.94},{scale:1,duration:.6,ease:'elastic.out(1,.4)'});
+  gsap.fromTo(S,{open:1},{open:.4,duration:.5});
+  document.getElementById('cutTitle').innerHTML=titles[o.dataset.c];
+}));
+gsap.from('#s3 > *',{y:50,opacity:0,stagger:.08,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#s3',start:'top 70%'}});
+
+// la coupe (canvas 2D)
+const cv=document.getElementById('hair'),cx=cv.getContext('2d');let W,H,hairs=[],bits=[],cut=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  hairs=[];for(let i=0;i<1300;i++){const x=Math.random()*W,y=Math.random()*H;hairs.push({x,y,l:18+Math.random()*30,a:-.5+Math.random()*.6+Math.sin(x/40)*.2,c:Math.random()<.85?'#2b2622':(Math.random()<.5?'#3a3128':'#6b5a3e'),w:1+Math.random()*1.6,cut:false})}}
+size();addEventListener('resize',size);
+const pc=document.getElementById('pc');
+gsap.ticker.add(()=>{
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle='rgba(11,10,12,'+(1-cut)*0.92+')';cx.fillRect(0,0,W,H);
+  const lineY=cut*(H+80)-40;
+  for(const h of hairs){
+    if(!h.cut&&h.y<lineY){h.cut=true;bits.push({x:h.x,y:h.y,vx:(Math.random()-.5)*2,vy:-1-Math.random()*2,r:Math.random()*6,va:(Math.random()-.5)*.3,l:h.l*.6,c:h.c,w:h.w})}
+    if(h.cut&&h.y>=lineY)h.cut=false;
+    if(!h.cut){cx.strokeStyle=h.c;cx.lineWidth=h.w;cx.beginPath();cx.moveTo(h.x,h.y);cx.lineTo(h.x+Math.sin(h.a)*h.l,h.y-Math.cos(h.a)*h.l);cx.stroke()}
+  }
+  if(bits.length>500)bits.splice(0,bits.length-500);
+  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.vy+=.25;b.x+=b.vx;b.y+=b.vy;b.r+=b.va;
+    cx.strokeStyle=b.c;cx.lineWidth=b.w;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x+Math.cos(b.r)*b.l,b.y+Math.sin(b.r)*b.l);cx.stroke();if(b.y>H+40)bits.splice(i,1)}
+  if(cut>0&&cut<1){cx.save();cx.translate(0,lineY);cx.fillStyle='#ff0f80';cx.fillRect(0,-3,W,6);
+    cx.fillStyle='#d6ad55';for(let x=0;x<W;x+=8)cx.fillRect(x,3,4,10);cx.restore()}
+});
+window.cutST=ScrollTrigger.create({trigger:'#s4',start:'top top',end:'+=220%',pin:true,scrub:true,onUpdate:s=>{cut=s.progress;pc.textContent=Math.round(s.progress*100)+'%';if(navigator.vibrate&&s.progress>0&&s.progress<1&&Math.random()<.05)navigator.vibrate(8)}});
+
+gsap.timeline({scrollTrigger:{trigger:'#s5',start:'top top',end:'+=130%',scrub:true,pin:true}})
+ .from('.mirror',{scale:.6,rotateY:70,transformPerspective:900,opacity:0,duration:1})
+ .from('.mirror .word > *',{yPercent:60,opacity:0,stagger:.2,duration:.6},.6)
+ .to('.mirror .shine',{xPercent:120,duration:1},.9)
+ .from('.stamp',{scale:4,opacity:0,rotate:-60,duration:.4,ease:'back.out(3)'},1.5);
+
+gsap.from('#s6 > *',{y:50,opacity:0,stagger:.1,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#s6',start:'top 75%'}});
+gsap.to('#s6 .ph img',{yPercent:-20,ease:'none',scrollTrigger:{trigger:'#s6 .ph',start:'top bottom',end:'bottom top',scrub:true}});
+
+// toucher : éclaboussure de peinture
+const pcols=['#ff0f80','#ffd23f','#3dff7a','#d6ad55'];
+addEventListener('pointerdown',e=>{
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','splat');s.setAttribute('width',160);s.setAttribute('height',160);s.setAttribute('viewBox','-80 -80 160 160');
+  const c=pcols[Math.random()*pcols.length|0];let d='';
+  for(let i=0;i<9;i++){const a=Math.random()*Math.PI*2,r=20+Math.random()*45;d+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${(3+Math.random()*7).toFixed(1)}" fill="${c}"/>`}
+  s.innerHTML=`<circle r="22" fill="${c}"/>`+d+`<rect x="-4" y="10" width="8" height="40" rx="4" fill="${c}" class="dr"/>`;
+  document.body.appendChild(s);gsap.set(s,{x:e.clientX-80,y:e.clientY-80});
+  gsap.from(s.children,{scale:0,transformOrigin:'center',duration:.35,stagger:.01,ease:'back.out(3)'});
+  gsap.from(s.querySelector('.dr'),{scaleY:0,transformOrigin:'top',duration:1.2,ease:'power1.in',delay:.2});
+  gsap.to(s,{opacity:0,duration:.6,delay:1.4,onComplete:()=>s.remove()});
+});
+// recalcule les déclencheurs dans l'ordre de la page (sinon ceux créés avant les sections épinglées sont décalés)
+ScrollTrigger.sort();ScrollTrigger.refresh();
+// mode test : story.html?go=s3 scrolle jusqu'à la section
+const go=new URLSearchParams(location.search).get('go');
+if(go){setTimeout(()=>{ScrollTrigger.refresh();const y=ScrollTrigger.getAll().find(t=>t.trigger===document.getElementById(go)&&t.pin);const tgt=y?y.start+(+new URLSearchParams(location.search).get('p')||0)*(y.end-y.start):document.getElementById(go).offsetTop;lenis.scrollTo(tgt,{immediate:true});ScrollTrigger.update()},800)}
+</script>
+</body></html>
